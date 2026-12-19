@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jon & Sis — Signature Coffee & Beverages</title>
+    <!-- Google Fonts: Cormorant Garamond, Inter & JetBrains Mono untuk Struk -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <!-- FontAwesome untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #221F1E;
+            --secondary: #B87333; /* Soft Copper */
+            --bg-color: #F8F6F2;
+            --card-bg: #FFFFFF;
+            --text-main: #2C2825;
+            --text-muted: #7A726D;
+            --border-color: #EAE6DF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 0 20px 120px 20px;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            margin: 45px 0 35px 0;
+            max-width: 600px;
+        }
+
+        .brand-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(184, 115, 51, 0.08);
+            color: var(--secondary);
+            padding: 5px 12px;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        header h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem;
+            color: var(--primary);
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-bottom: 6px;
+        }
+
+        header p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* Menu Grid */
+        .menu-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+            width: 100%;
+            max-width: 1100px;
+        }
+
+        /* Menu Card */
+        .menu-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border: 1px solid var(--border-color);
+        }
+
+        .menu-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+            border-color: #D8D2C9;
+        }
+
+        /* Product Plastic Bottle Stage Container */
+        .card-img-container {
+            width: 100%;
+            height: 230px;
+            background: radial-gradient(circle at 50% 35%, #FBF9F6 0%, #EAE4DA 100%);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding-bottom: 18px;
+        }
+
+        /* Alas / bayangan meja */
+        .card-img-container::after {
+            content: "";
+            position: absolute;
+            bottom: 12px;
+            width: 140px;
+            height: 11px;
+            background: radial-gradient(ellipse at center, rgba(34, 31, 30, 0.2) 0%, transparent 72%);
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        /* Badge Ukuran di Sudut Gambar */
+        .bottle-size-pill {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: rgba(34, 31, 30, 0.85);
+            color: #FFFFFF;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            padding: 4px 10px;
+            border-radius: 20px;
+            z-index: 3;
+            backdrop-filter: blur(4px);
+        }
+
+        /* Wrapper Botol Plastik */
+        .bottle-wrapper {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 2;
+            transition: transform 0.35s ease;
+        }
+
+        .menu-card:hover .bottle-wrapper {
+            transform: translateY(-4px) scale(1.03);
+        }
+
+        /* Tutup Botol Plastik Ulir (Bergerigi) */
+        .bottle-cap {
+            position: relative;
+            background:
+                repeating-linear-gradient(
+                    90deg,
+                    rgba(255, 255, 255, 0.14) 0px,
+                    rgba(255, 255, 255, 0.14) 1px,
+                    transparent 1px,
+                    transparent 3px
+                ),
+                linear-gradient(90deg, #1b1817 0%, #3a3532 45%, #1b1817 100%);
+            border-radius: 3px 3px 1px 1px;
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+            box-shadow: 0 2px 3px rgba(0,0,0,0.18);
+        }
+
+        /* Cincin Segel Plastik di Bawah Tutup */
+        .bottle-cap-ring {
+            background: linear-gradient(90deg, #161413 0%, #2f2a28 50%, #161413 100%);
+            border-top: 1px dashed rgba(255, 255, 255, 0.3);
+            border-radius: 1px 1px 2px 2px;
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+            margin-top: 1px;
+        }
+
+        /* Leher Botol Plastik Bening */
+        .bottle-neck {
+            background: linear-gradient(90deg, rgba(255,255,255,0.75) 0%, rgba(240,245,250,0.35) 50%, rgba(200,205,210,0.55) 100%);
+            border-left: 1px solid rgba(255,255,255,0.9);
+            border-right: 1px solid rgba(130,130,130,0.22);
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* Bahu Botol Plastik (Lengkung Transparan Tipis) */
+        .bottle-shoulder {
+            position: relative;
+            background: linear-gradient(90deg, rgba(255,255,255,0.68) 0%, rgba(245,248,252,0.25) 45%, rgba(205,210,215,0.42) 100%);
+            border-left: 1px solid rgba(255,255,255,0.85);
+            border-right: 1px solid rgba(120,120,120,0.18);
+            border-top: 1px solid rgba(255,255,255,0.85);
+            border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+            margin-bottom: -1px;
+            z-index: 2;
+        }
+
+        /* Badan Botol Plastik PET (Berisi Foto Minuman) */
+        .bottle-body {
+            position: relative;
+            overflow: hidden;
+            background-color: #6B4F3A;
+            border-left: 1px solid rgba(255, 255, 255, 0.8);
+            border-right: 1px solid rgba(110, 105, 100, 0.25);
+            border-bottom: 2px solid rgba(255, 255, 255, 0.65);
+            box-shadow:
+                inset 6px 0 10px rgba(255, 255, 255, 0.35),
+                inset -5px 0 10px rgba(0, 0, 0, 0.16),
+                0 6px 14px rgba(34, 31, 30, 0.14);
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .bottle-body img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: contrast(1.04) saturate(1.06);
+        }
+
+        /* Garis Lekukan / Ridge Horizontal Khas Botol Plastik */
+        .bottle-ridges {
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(180deg,
+                    transparent 0%,
+                    rgba(255,255,255,0.28) 12%,
+                    rgba(0,0,0,0.08) 14%,
+                    transparent 16%,
+                    transparent 82%,
+                    rgba(255,255,255,0.26) 84%,
+                    rgba(0,0,0,0.09) 86%,
+                    transparent 88%,
+                    rgba(255,255,255,0.22) 94%,
+                    transparent 100%
+                );
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        /* Kilap Tipis Plastik */
+        .bottle-gloss {
+            position: absolute;
+            top: 4%;
+            left: 11%;
+            width: 8%;
+            height: 90%;
+            background: linear-gradient(180deg, rgba(255,255,255,0.52) 0%, rgba(255,255,255,0.12) 55%, rgba(255,255,255,0.28) 100%);
+            border-radius: 10px;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        /* Stiker Label Melingkar */
+        .bottle-label {
+            position: relative;
+            z-index: 3;
+            width: 100%;
+            background: rgba(253, 250, 245, 0.96);
+            border-top: 1px solid #DFD4C4;
+            border-bottom: 1px solid #DFD4C4;
+            padding: 5px 4px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+            transition: all 0.35s ease;
+        }
+
+        .bottle-label .lbl-brand {
+            display: block;
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: 0.4px;
+            line-height: 1.05;
+        }
+
+        .bottle-label .lbl-size {
+            display: block;
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 600;
+            color: var(--secondary);
+            margin-top: 1px;
+        }
+
+        /* --- VARIASI UKURAN BOTOL PLASTIK --- */
+        /* 250 ml: Mungil & Agak Gemuk */
+        .bottle-wrapper.size-250ml .bottle-cap { width: 26px; height: 9px; }
+        .bottle-wrapper.size-250ml .bottle-cap-ring { width: 27px; height: 4px; }
+        .bottle-wrapper.size-250ml .bottle-neck { width: 23px; height: 5px; }
+        .bottle-wrapper.size-250ml .bottle-shoulder { width: 64px; height: 14px; }
+        .bottle-wrapper.size-250ml .bottle-body { width: 64px; height: 78px; border-radius: 3px 3px 10px 10px; }
+        .bottle-wrapper.size-250ml .bottle-label { padding: 4px 2px; }
+        .bottle-wrapper.size-250ml .lbl-brand { font-size: 0.68rem; }
+        .bottle-wrapper.size-250ml .lbl-size { font-size: 0.56rem; }
+
+        /* 500 ml: Sedang & Memanjang */
+        .bottle-wrapper.size-500ml .bottle-cap { width: 28px; height: 10px; }
+        .bottle-wrapper.size-500ml .bottle-cap-ring { width: 29px; height: 4px; }
+        .bottle-wrapper.size-500ml .bottle-neck { width: 25px; height: 7px; }
+        .bottle-wrapper.size-500ml .bottle-shoulder { width: 74px; height: 19px; }
+        .bottle-wrapper.size-500ml .bottle-body { width: 74px; height: 108px; border-radius: 3px 3px 11px 11px; }
+        .bottle-wrapper.size-500ml .bottle-label { padding: 6px 4px; }
+        .bottle-wrapper.size-500ml .lbl-brand { font-size: 0.82rem; }
+        .bottle-wrapper.size-500ml .lbl-size { font-size: 0.64rem; }
+
+        /* 1 Liter: Besar, Lebar & Tinggi (Sharing PET) */
+        .bottle-wrapper.size-1L .bottle-cap { width: 34px; height: 12px; }
+        .bottle-wrapper.size-1L .bottle-cap-ring { width: 35px; height: 5px; }
+        .bottle-wrapper.size-1L .bottle-neck { width: 30px; height: 8px; }
+        .bottle-wrapper.size-1L .bottle-shoulder { width: 98px; height: 24px; }
+        .bottle-wrapper.size-1L .bottle-body { width: 98px; height: 126px; border-radius: 4px 4px 13px 13px; }
+        .bottle-wrapper.size-1L .bottle-label { padding: 8px 6px; }
+        .bottle-wrapper.size-1L .lbl-brand { font-size: 1rem; }
+        .bottle-wrapper.size-1L .lbl-size { font-size: 0.72rem; }
+
+        .image-placeholder-icon {
+            font-size: 1.8rem;
+            color: rgba(255, 255, 255, 0.7);
+            position: relative;
+            z-index: 1;
+        }
+
+        .card-top {
+            padding: 20px 22px 14px 22px;
+        }
+
+        .card-header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 10px;
+        }
+
+        .card-top h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .badge-tag {
+            background: #F4F0EB;
+            color: var(--text-muted);
+            font-size: 0.7rem;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .card-top p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+            min-height: 40px;
+        }
+
+        /* Size Selection */
+        .size-selection-wrapper {
+            padding: 0 22px;
+            margin-bottom: 18px;
+        }
+
+        .section-label {
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .size-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+
+        .size-btn {
+            background: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 8px 4px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .size-btn .sz-name {
+            display: block;
+            font-size: 0.7rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            margin-bottom: 2px;
+        }
+
+        .size-btn .sz-price {
+            display: block;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .size-btn.active {
+            background: #221F1E;
+            border-color: #221F1E;
+        }
+
+        .size-btn.active .sz-name {
+            color: #A8A09A;
+        }
+
+        .size-btn.active .sz-price {
+            color: #FFFFFF;
+        }
+
+        /* Card Footer */
+        .card-footer {
+            padding: 14px 22px;
+            background: #FAFAFA;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .display-price {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .add-btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .add-btn:hover {
+            background-color: var(--secondary);
+        }
+
+        /* Floating Cart Bar */
+        .floating-cart {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--primary);
+            color: #FFF;
+            width: 90%;
+            max-width: 600px;
+            padding: 14px 20px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 1000;
+        }
+
+        .floating-cart.show {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .cart-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.9rem;
+        }
+
+        .checkout-btn {
+            background: var(--secondary);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        .checkout-btn:hover {
+            opacity: 0.9;
+        }
+
+        /* Modal Overlay */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(34, 31, 30, 0.6);
+            backdrop-filter: blur(4px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .modal-overlay.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-card {
+            background: #FFFFFF;
+            width: 90%;
+            max-width: 460px;
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+        }
+
+        .modal-header h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            cursor: pointer;
+            color: var(--text-muted);
+        }
+
+        /* Struk Preview di Modal */
+        .receipt-box {
+            background: #FDFAF5;
+            border: 1px dashed #D3C7B8;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 18px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            color: #332B25;
+        }
+
+        .receipt-header-text {
+            text-align: center;
+            font-weight: 600;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+            border-bottom: 1px dashed #D3C7B8;
+            padding-bottom: 6px;
+        }
+
+        .receipt-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 6px;
+        }
+
+        /* Kontrol Tambah / Kurang Jumlah Pesanan */
+        .cart-item-block {
+            margin-bottom: 10px;
+            padding-bottom: 8px;
+            border-bottom: 1px dotted #E2D8CB;
+        }
+
+        .cart-item-block:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .cart-item-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 4px;
+        }
+
+        .qty-controls {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #FFFFFF;
+            border: 1px solid #D3C7B8;
+            border-radius: 6px;
+            padding: 2px 4px;
+        }
+
+        .qty-btn {
+            background: var(--primary);
+            color: #FFFFFF;
+            border: none;
+            width: 22px;
+            height: 22px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s ease;
+        }
+
+        .qty-btn:hover {
+            background: var(--secondary);
+        }
+
+        .qty-value {
+            min-width: 18px;
+            text-align: center;
+            font-size: 0.8rem;
+            font-weight: 600;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .receipt-divider {
+            border-top: 1px dashed #D3C7B8;
+            margin: 10px 0;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 0.85rem;
+            background: var(--bg-color);
+            color: var(--text-main);
+        }
+
+        .modal-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+            border-top: 1px solid var(--border-color);
+            padding-top: 15px;
+        }
+
+        .submit-order-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.9rem;
+            width: 100%;
+            text-align: center;
+        }
+
+        .submit-order-btn:hover {
+            background: var(--secondary);
+        }
+
+        /* Modal Struk Hasil / Receipt Popup */
+        .receipt-modal-card {
+            background: #FFFFFF;
+            width: 90%;
+            max-width: 420px;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+            text-align: center;
+        }
+
+        .final-receipt {
+            background: #FFFDF9;
+            border: 1px dashed #C4B5A5;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: left;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            color: #2C2825;
+            margin: 20px 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+        }
+
+        .print-btn {
+            background: var(--secondary);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            font-size: 0.9rem;
+            transition: background 0.2s;
+        }
+
+        .print-btn:hover {
+            opacity: 0.9;
+        }
+
+        /* Footer Copyright */
+        footer {
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 50px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="brand-badge">
+            <i class="fa-solid fa-mug-saucer"></i> Artisan Coffee & Non Coffee
+        </div>
+        <h1>Jon & Sis</h1>
+        <p>Racikan minuman berkualitas tinggi untuk menemani hari-hari terbaikmu.</p>
+    </header>
+
+    <div class="menu-container" id="menuContainer">
+        <!-- Render otomatis via JavaScript -->
+    </div>
+
+    <!-- Floating Cart Bar -->
+    <div class="floating-cart" id="floatingCart">
+        <div class="cart-info">
+            <i class="fa-solid fa-bag-shopping" style="font-size: 1.2rem; color: var(--secondary);"></i>
+            <div>
+                <span id="cartCountText" style="font-weight: 600;">0 item</span> • 
+                <span id="cartTotalPrice" style="color: #EAE6DF;">Rp 0</span>
+            </div>
+        </div>
+        <button class="checkout-btn" onclick="bukaModalCheckout()">Lihat Pesanan</button>
+    </div>
+
+    <!-- Modal Form Checkout -->
+    <div class="modal-overlay" id="checkoutModal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2>Konfirmasi Pesanan</h2>
+                <button class="close-modal" onclick="tutupModalCheckout()"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            
+            <div class="receipt-box">
+                <div class="receipt-header-text">RINGKASAN KERANJANG</div>
+                <div id="receiptItemsContainer"></div>
+                <div class="receipt-divider"></div>
+                <div class="receipt-row" style="font-weight: bold;">
+                    <span>TOTAL</span>
+                    <span id="receiptGrandTotal">Rp 0</span>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="referenceSelect">Pilihan Referensi</label>
+                <select id="referenceSelect" class="form-control" onchange="handleReferenceChange()">
+                    <option value="tidak ada">Tidak ada</option>
+                    <option value="teman kampus">Teman Kampus</option>
+                    <option value="teman ahbil">Teman Ahbil</option>
+                </select>
+            </div>
+
+            <!-- Input Nama Khusus Teman Ahbil -->
+            <div class="form-group" id="ahbilNameGroup" style="display: none;">
+                <label for="ahbilCustomerName">Nama (Teman Ahbil)</label>
+                <input type="text" id="ahbilCustomerName" class="form-control" placeholder="Masukkan nama Anda...">
+            </div>
+
+            <div class="form-group">
+                <label for="orderDate">Tanggal Pengantaran</label>
+                <input type="date" id="orderDate" class="form-control">
+            </div>
+
+            <div class="form-group">
+                <label for="orderTime">Waktu Pengantaran</label>
+                <select id="orderTime" class="form-control">
+                    <!-- Waktu dimuat dinamis -->
+                </select>
+            </div>
+
+            <div class="modal-footer">
+                <button class="submit-order-btn" onclick="prosesPesan()">Pesan Sekarang</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Struk Hasil Akhir (Receipt Popup) -->
+    <div class="modal-overlay" id="receiptResultModal">
+        <div class="receipt-modal-card">
+            <div style="font-size: 2.5rem; color: var(--secondary); margin-bottom: 10px;">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <h2 style="font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; color: var(--primary); margin-bottom: 5px;">Pesanan Berhasil!</h2>
+            <p style="font-size: 0.85rem; color: var(--text-muted);">Struk resmi pesanan Anda telah dicetak:</p>
+
+            <div class="final-receipt" id="finalReceiptContent">
+                <!-- Struk detail akhir -->
+            </div>
+
+            <button class="print-btn" onclick="tutupReceiptResultModal()">Selesai & Tutup</button>
+        </div>
+    </div>
+
+    <footer>
+        Instagram : @jonnsis.id
+    </footer>
+    <footer>
+        Whatsapp : 085212132433
+    </footer>
+    <footer>
+        Petukangan Utara, Pesanggrahan, Jakarta Selatan, DKI Jakarta, 12260
+    </footer>
+    <footer>
+        &copy; 2026 Jon & Sis. All rights reserved.
+    </footer>
+
+    <script>
+        const menus = [
+            { 
+                name: "Kopi Susu Gula Aren", 
+                tag: "Best Seller", 
+                desc: "Perpaduan espresso klasik, fresh milk, dan manisnya gula aren murni.",
+                img: "https://images.unsplash.com/photo-1541167760496-1628856ab772?q=80&w=600&auto=format&fit=crop" 
+            },
+            { 
+                name: "Kopi Susu", 
+                tag: "Classic", 
+                desc: "Menu otentik dengan takaran kopi dan susu seimbang yang pas di lidah.",
+                img: "https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?q=80&w=600&auto=format&fit=crop" 
+            },
+            { 
+                name: "Amric", 
+                tag: "Refresh", 
+                desc: "Americano khas Jon & Sis dengan kesegaran maksimal untuk harimu.",
+                img: "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?q=80&w=600&auto=format&fit=crop" 
+            },
+            { 
+                name: "Kotte", 
+                tag: "Favorite", 
+                desc: "Karakter rasa creamy yang unik, lembut, dan pas untuk bersantai.",
+                img: "https://images.unsplash.com/photo-1534778101976-62847782c213?q=80&w=600&auto=format&fit=crop" 
+            },
+            { 
+                name: "Matcha", 
+                tag: "Non-Coffee", 
+                desc: "Green tea matcha premium pilihan berpadu lembut dengan susu segar.",
+                img: "https://images.unsplash.com/photo-1536256263959-770b48d82b0a?q=80&w=600&auto=format&fit=crop" 
+            },
+            { 
+                name: "Suguren", 
+                tag: "Signature", 
+                desc: "Racikan signature spesial rahasia andalan dari Jon & Sis.",
+                img: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=600&auto=format&fit=crop" 
+            }
+        ];
+
+        const prices = {
+            "250ml": { label: "250 ml", val: 15000, text: "Rp 15.000", short: "250ml" },
+            "500ml": { label: "500 ml", val: 28000, text: "Rp 28.000", short: "500ml" },
+            "1L":    { label: "1 Liter", val: 46000, text: "Rp 46.000", short: "1L" }
+        };
+
+        let cart = [];
+        const container = document.getElementById("menuContainer");
+
+        menus.forEach((item, index) => {
+            const card = document.createElement("div");
+            card.className = "menu-card";
+            card.innerHTML = `
+                <div>
+                    <!-- Tampilan Botol Plastik Dinamis Sesuai Ukuran -->
+                    <div class="card-img-container">
+                        <span class="bottle-size-pill" id="bottle-pill-${index}">250 ml</span>
+                        <div class="bottle-wrapper size-250ml" id="bottle-${index}">
+                            <div class="bottle-cap"></div>
+                            <div class="bottle-cap-ring"></div>
+                            <div class="bottle-neck"></div>
+                            <div class="bottle-shoulder"></div>
+                            <div class="bottle-body">
+                                <img src="${item.img}" alt="${item.name}" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                                <i class="fa-solid fa-mug-hot image-placeholder-icon" style="display:none;"></i>
+                                <div class="bottle-ridges"></div>
+                                <div class="bottle-gloss"></div>
+                                <div class="bottle-label">
+                                    <span class="lbl-brand">Jon &amp; Sis</span>
+                                    <span class="lbl-size" id="bottle-label-size-${index}">250ml</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card-top">
+                        <div class="card-header-flex">
+                            <h3>${item.name}</h3>
+                            <span class="badge-tag">${item.tag}</span>
+                        </div>
+                        <p>${item.desc}</p>
+                    </div>
+
+                    <div class="size-selection-wrapper">
+                        <span class="section-label">Pilih Ukuran</span>
+                        <div class="size-grid" id="sizes-${index}">
+                            <div class="size-btn active" onclick="selectSize(${index}, '250ml')">
+                                <span class="sz-name">250 ml</span>
+                                <span class="sz-price">15rb</span>
+                            </div>
+                            <div class="size-btn" onclick="selectSize(${index}, '500ml')">
+                                <span class="sz-name">500 ml</span>
+                                <span class="sz-price">28rb</span>
+                            </div>
+                            <div class="size-btn" onclick="selectSize(${index}, '1L')">
+                                <span class="sz-name">1 Liter</span>
+                                <span class="sz-price">46rb</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-footer">
+                    <span class="display-price" id="price-display-${index}">Rp 15.000</span>
+                    <button class="add-btn" onclick="tambahKeKeranjang('${item.name}', ${index})">
+                        <i class="fa-solid fa-plus"></i> Tambah
+                    </button>
+                </div>
+            `;
+            container.appendChild(card);
+            card.dataset.selectedSize = "250ml";
+        });
+
+        function selectSize(cardIndex, sizeKey) {
+            const card = document.querySelectorAll('.menu-card')[cardIndex];
+            card.dataset.selectedSize = sizeKey;
+
+            const sizeButtons = document.querySelectorAll(`#sizes-${cardIndex} .size-btn`);
+            sizeButtons.forEach(btn => btn.classList.remove('active'));
+
+            if (sizeKey === '250ml') sizeButtons[0].classList.add('active');
+            if (sizeKey === '500ml') sizeButtons[1].classList.add('active');
+            if (sizeKey === '1L') sizeButtons[2].classList.add('active');
+
+            // Ubah harga
+            const priceDisplay = document.getElementById(`price-display-${cardIndex}`);
+            priceDisplay.textContent = prices[sizeKey].text;
+
+            // Ubah bentuk/ukuran botol plastik & labelnya
+            const bottle = document.getElementById(`bottle-${cardIndex}`);
+            bottle.classList.remove('size-250ml', 'size-500ml', 'size-1L');
+            bottle.classList.add(`size-${sizeKey}`);
+
+            document.getElementById(`bottle-pill-${cardIndex}`).textContent = prices[sizeKey].label;
+            document.getElementById(`bottle-label-size-${cardIndex}`).textContent = prices[sizeKey].short;
+        }
+
+        function tambahKeKeranjang(namaMenu, index) {
+            const card = document.querySelectorAll('.menu-card')[index];
+            const sizeKey = card.dataset.selectedSize;
+            const sizeInfo = prices[sizeKey];
+
+            const existingItem = cart.find(item => item.name === namaMenu && item.size === sizeInfo.label);
+            if (existingItem) {
+                existingItem.qty += 1;
+            } else {
+                cart.push({
+                    name: namaMenu,
+                    size: sizeInfo.label,
+                    price: sizeInfo.val,
+                    qty: 1
+                });
+            }
+
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const floatingCart = document.getElementById("floatingCart");
+            const cartCountText = document.getElementById("cartCountText");
+            const cartTotalPrice = document.getElementById("cartTotalPrice");
+
+            let totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+            let totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            if (totalQty > 0) {
+                floatingCart.classList.add("show");
+                cartCountText.textContent = `${totalQty} item`;
+                cartTotalPrice.textContent = `Rp ${totalPrice.toLocaleString('id-ID')}`;
+            } else {
+                floatingCart.classList.remove("show");
+            }
+        }
+
+        function renderCheckoutItems() {
+            const receiptContainer = document.getElementById("receiptItemsContainer");
+            receiptContainer.innerHTML = "";
+            let totalPrice = 0;
+
+            cart.forEach((item, idx) => {
+                let subtotal = item.price * item.qty;
+                totalPrice += subtotal;
+                receiptContainer.innerHTML += `
+                    <div class="cart-item-block">
+                        <div class="cart-item-top">
+                            <span>${item.name} (${item.size})</span>
+                            <div class="qty-controls">
+                                <button type="button" class="qty-btn" onclick="ubahQty(${idx}, -1)" title="Kurangi">-</button>
+                                <span class="qty-value">${item.qty}</span>
+                                <button type="button" class="qty-btn" onclick="ubahQty(${idx}, 1)" title="Tambah">+</button>
+                            </div>
+                        </div>
+                        <div class="receipt-row" style="margin-bottom: 0;">
+                            <span>${item.qty}x @Rp ${item.price.toLocaleString('id-ID')}</span>
+                            <span>Rp ${subtotal.toLocaleString('id-ID')}</span>
+                        </div>
+                    </div>
+                `;
+            });
+
+            document.getElementById("receiptGrandTotal").textContent = `Rp ${totalPrice.toLocaleString('id-ID')}`;
+        }
+
+        function ubahQty(cartIndex, delta) {
+            if (!cart[cartIndex]) return;
+
+            cart[cartIndex].qty += delta;
+
+            if (cart[cartIndex].qty <= 0) {
+                cart.splice(cartIndex, 1);
+            }
+
+            updateCartUI();
+
+            if (cart.length === 0) {
+                tutupModalCheckout();
+                return;
+            }
+
+            renderCheckoutItems();
+        }
+
+        function getKampusSaturdayDate() {
+            const today = new Date();
+            const dayOfWeek = today.getDay(); 
+            let daysUntilSat = (6 - dayOfWeek + 7) % 7;
+            if (daysUntilSat === 0) {
+                daysUntilSat = 7; 
+            }
+            const targetSat = new Date(today);
+            targetSat.setDate(today.getDate() + daysUntilSat);
+            return targetSat.toISOString().split('T')[0];
+        }
+
+        function getTomorrowDateString() {
+            const tomorrow = new Date();
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            return tomorrow.toISOString().split('T')[0];
+        }
+
+        function bukaModalCheckout() {
+            if (cart.length === 0) return;
+
+            renderCheckoutItems();
+
+            document.getElementById("referenceSelect").value = "tidak ada";
+            document.getElementById("ahbilCustomerName").value = "";
+            handleReferenceChange();
+
+            document.getElementById("checkoutModal").classList.add("show");
+        }
+
+        function tutupModalCheckout() {
+            document.getElementById("checkoutModal").classList.remove("show");
+        }
+
+        function handleReferenceChange() {
+            const refVal = document.getElementById("referenceSelect").value;
+            const dateInput = document.getElementById("orderDate");
+            const timeSelect = document.getElementById("orderTime");
+            const ahbilNameGroup = document.getElementById("ahbilNameGroup");
+            const ahbilNameInput = document.getElementById("ahbilCustomerName");
+
+            timeSelect.innerHTML = ""; 
+
+            if (refVal === "teman ahbil") {
+                ahbilNameGroup.style.display = "block";
+            } else {
+                ahbilNameGroup.style.display = "none";
+                ahbilNameInput.value = "";
+            }
+
+            const tomorrowStr = getTomorrowDateString();
+
+            if (refVal === "teman kampus") {
+                dateInput.value = getKampusSaturdayDate();
+                dateInput.readOnly = true;
+                dateInput.min = "";
+                dateInput.max = "";
+
+                const opt = document.createElement("option");
+                opt.value = "Jam Istirahat Kelas 04TPLE003";
+                opt.textContent = "Jam Istirahat (12:40 - 13:50 WIB)";
+                timeSelect.appendChild(opt);
+                timeSelect.disabled = true;
+            } else {
+                dateInput.value = tomorrowStr;
+                dateInput.min = tomorrowStr;
+                dateInput.readOnly = false;
+                timeSelect.disabled = false;
+
+                let startHour = 15;
+                let startMinute = 0;
+                let endHour = 21;
+                let endMinute = 0;
+
+                let currentH = startHour;
+                let currentM = startMinute;
+
+                while (currentH < endHour || (currentH === endHour && currentM <= endMinute)) {
+                    let hh = String(currentH).padStart(2, '0');
+                    let mm = String(currentM).padStart(2, '0');
+                    let timeStr = `${hh}:${mm} WIB`;
+
+                    const opt = document.createElement("option");
+                    opt.value = timeStr;
+                    opt.textContent = timeStr;
+                    timeSelect.appendChild(opt);
+
+                    currentM += 30;
+                    if (currentM >= 60) {
+                        currentM = 0;
+                        currentH += 1;
+                    }
+                }
+            }
+        }
+
+        function prosesPesan() {
+            const refVal = document.getElementById("referenceSelect").value;
+            const dateVal = document.getElementById("orderDate").value;
+            const timeVal = document.getElementById("orderTime").value;
+            const ahbilName = document.getElementById("ahbilCustomerName").value.trim();
+
+            if (cart.length === 0) {
+                alert("Keranjang masih kosong!");
+                return;
+            }
+
+            if (refVal === "teman ahbil" && ahbilName === "") {
+                alert("Silakan isi nama terlebih dahulu untuk referensi Teman Ahbil!");
+                document.getElementById("ahbilCustomerName").focus();
+                return;
+            }
+
+            const tomorrowStr = getTomorrowDateString();
+            if (refVal !== "teman kampus" && dateVal < tomorrowStr) {
+                alert("Tanggal pengantaran minimal H+1 dari hari pemesanan!");
+                return;
+            }
+
+            // 1. Buat teks ringkasan pesanan untuk WhatsApp
+            let waText = "halo min, saya mau pesan:\n\n";
+            let totalPrice = 0;
+
+            cart.forEach((item, idx) => {
+                let subtotal = item.price * item.qty;
+                totalPrice += subtotal;
+                waText += `*${idx + 1}. ${item.name} (${item.size}) ${item.qty}*  - Rp ${item.price.toLocaleString('id-ID')} = Rp ${subtotal.toLocaleString('id-ID')}\n`;
+            });
+
+            waText += `\n-------------------\n`;
+            waText += `*TOTAL : Rp ${totalPrice.toLocaleString('id-ID')}*\n`;
+            waText += `-------------------\n`;
+            waText += `Tanggal   : ${dateVal}\n`;
+            waText += `Waktu      : ${timeVal}\n`;
+            waText += `Referensi : ${refVal.toUpperCase()}\n`;
+            if (refVal === "teman ahbil") {
+                waText += `Nama       : ${ahbilName}\n`;
+            }
+            waText += `\nMohon segera diproses ya, terima kasih!`;
+
+            const encodedText = encodeURIComponent(waText);
+            const whatsappNumber = "6285212132433";
+            const waURL = `https://wa.me/${whatsappNumber}?text=${encodedText}`;
+
+            let finalReceiptHTML = `
+                <div style="text-align:center; font-weight:bold; border-bottom:1px dashed #C4B5A5; padding-bottom:6px; margin-bottom:8px;">
+                    JON & SIS OFFICIAL RECEIPT
+                </div>
+                <div style="margin-bottom:6px; font-size:0.75rem; color:#666;">
+                    Waktu Pesan: ${new Date().toLocaleString('id-ID')}
+                </div>
+                <div style="border-bottom:1px dashed #C4B5A5; margin-bottom:8px;"></div>
+            `;
+
+            cart.forEach((item, idx) => {
+                let subtotal = item.price * item.qty;
+                finalReceiptHTML += `
+                    <div style="margin-bottom:4px;">
+                        <div>${idx + 1}. ${item.name} (${item.size})</div>
+                        <div style="display:flex; justify-content:space-between;">
+                            <span>   (${item.qty} x Rp ${item.price.toLocaleString('id-ID')}</span>
+                            <span style="float:right;">)  = Rp ${subtotal.toLocaleString('id-ID')}</span>
+                        </div>
+                    </div>
+                `;
+            });
+
+            finalReceiptHTML += `
+                <div style="border-top:1px dashed #C4B5A5; margin:8px 0;"></div>
+                <div style="display:flex; justify-content:space-between; font-weight:bold;">
+                    <span>TOTAL</span>
+                    <span>Rp ${totalPrice.toLocaleString('id-ID')}</span>
+                </div>
+                <div style="border-top:1px dashed #C4B5A5; margin:8px 0;"></div>
+                <div style="font-size:0.75rem; line-height:1.4;">
+                    <div><b>Referensi:</b> ${refVal.toUpperCase()}</div>
+                    ${refVal === "teman ahbil" ? `<div><b>Nama:</b> ${ahbilName}</div>` : ""}
+                    <div><b>Tanggal:</b> ${dateVal}</div>
+                    <div><b>Waktu:</b> ${timeVal}</div>
+                </div>
+            `;
+
+            document.getElementById("finalReceiptContent").innerHTML = finalReceiptHTML;
+
+            tutupModalCheckout();
+            document.getElementById("receiptResultModal").classList.add("show");
+
+            cart = [];
+            updateCartUI();
+
+            setTimeout(() => {
+                window.open(waURL, '_blank');
+            }, 1000);
+        }
+
+        function tutupReceiptResultModal() {
+            document.getElementById("receiptResultModal").classList.remove("show");
+        }
+    </script>
+</body>
+</html>
