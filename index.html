@@ -8,6 +8,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
     <!-- FontAwesome untuk Ikon -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- html2canvas untuk Download Struk sebagai PNG -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <style>
         :root {
             --primary: #221F1E;
@@ -39,7 +41,7 @@
         /* Header */
         header {
             text-align: center;
-            margin: 45px 0 35px 0;
+            margin: 45px 0 28px 0;
             max-width: 600px;
         }
 
@@ -73,6 +75,60 @@
             line-height: 1.5;
         }
 
+        /* Category Filter Tabs */
+        .category-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            max-width: 1100px;
+            margin-bottom: 30px;
+        }
+
+        .cat-btn {
+            background: var(--card-bg);
+            color: var(--text-muted);
+            border: 1px solid var(--border-color);
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .cat-btn:hover {
+            border-color: var(--secondary);
+            color: var(--primary);
+        }
+
+        .cat-btn.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #FFFFFF;
+            box-shadow: 0 6px 18px rgba(34, 31, 30, 0.14);
+        }
+
+        .cat-btn .soon-dot {
+            background: var(--secondary);
+            color: #FFFFFF;
+            font-size: 0.62rem;
+            font-weight: 600;
+            padding: 2px 7px;
+            border-radius: 12px;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+        }
+
+        .cat-btn.active .soon-dot {
+            background: rgba(255, 255, 255, 0.2);
+            color: #FFFFFF;
+        }
+
         /* Menu Grid */
         .menu-container {
             display: grid;
@@ -95,10 +151,100 @@
             border: 1px solid var(--border-color);
         }
 
+        .menu-card.hidden {
+            display: none;
+        }
+
         .menu-card:hover {
             transform: translateY(-4px);
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
             border-color: #D8D2C9;
+        }
+
+        /* Coming Soon Section (Menu Paket) */
+        .coming-soon-wrapper {
+            display: none;
+            width: 100%;
+            max-width: 720px;
+            margin: 10px auto 0 auto;
+        }
+
+        .coming-soon-wrapper.show {
+            display: block;
+            animation: fadeIn 0.35s ease;
+        }
+
+        .coming-soon-card {
+            background: var(--card-bg);
+            border: 1px dashed #D3C7B8;
+            border-radius: 20px;
+            padding: 60px 30px;
+            text-align: center;
+            box-shadow: 0 6px 25px rgba(0, 0, 0, 0.03);
+        }
+
+        .coming-soon-icon {
+            width: 72px;
+            height: 72px;
+            margin: 0 auto 20px auto;
+            border-radius: 50%;
+            background: rgba(184, 115, 51, 0.1);
+            color: var(--secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.9rem;
+        }
+
+        .coming-soon-badge {
+            display: inline-block;
+            background: #F4F0EB;
+            color: var(--secondary);
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            padding: 5px 14px;
+            border-radius: 20px;
+            margin-bottom: 14px;
+        }
+
+        .coming-soon-card h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.3rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .coming-soon-card p {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+            max-width: 460px;
+            margin: 0 auto 24px auto;
+        }
+
+        .coming-soon-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--primary);
+            color: #FFFFFF;
+            text-decoration: none;
+            padding: 10px 22px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: background 0.2s ease;
+        }
+
+        .coming-soon-btn:hover {
+            background: var(--secondary);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         /* Product Image Container */
@@ -149,6 +295,7 @@
             display: flex;
             justify-content: space-between;
             align-items: flex-start;
+            gap: 8px;
             margin-bottom: 10px;
         }
 
@@ -168,6 +315,7 @@
             font-weight: 500;
             letter-spacing: 0.5px;
             text-transform: uppercase;
+            text-align: right;
         }
 
         .card-top p {
@@ -326,6 +474,7 @@
             left: 0;
             width: 100%;
             height: 100%;
+            padding: 16px;
             background: rgba(34, 31, 30, 0.6);
             backdrop-filter: blur(4px);
             display: flex;
@@ -344,7 +493,7 @@
 
         .modal-card {
             background: #FFFFFF;
-            width: 90%;
+            width: 100%;
             max-width: 460px;
             border-radius: 16px;
             padding: 25px;
@@ -388,6 +537,12 @@
             color: #332B25;
         }
 
+        #receiptItemsContainer {
+            max-height: 280px;
+            overflow-y: auto;
+            padding-right: 4px;
+        }
+
         .receipt-header-text {
             text-align: center;
             font-weight: 600;
@@ -401,13 +556,14 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 8px;
             margin-bottom: 6px;
         }
 
         /* Kontrol Tambah / Kurang Jumlah Pesanan */
         .cart-item-block {
             margin-bottom: 10px;
-            padding-bottom: 8px;
+            padding-bottom: 10px;
             border-bottom: 1px dotted #E2D8CB;
         }
 
@@ -422,7 +578,54 @@
             justify-content: space-between;
             align-items: center;
             gap: 8px;
-            margin-bottom: 4px;
+            margin-bottom: 6px;
+        }
+
+        /* Pilihan Shot di Dalam Keranjang */
+        .cart-shot-options {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 5px;
+            margin: 6px 0 8px 0;
+        }
+
+        .cart-shot-btn {
+            background: #FFFFFF;
+            border: 1px solid #D3C7B8;
+            border-radius: 6px;
+            padding: 5px 4px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.68rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.2s ease;
+            line-height: 1.25;
+        }
+
+        .cart-shot-btn span {
+            display: block;
+            font-size: 0.62rem;
+            font-weight: 600;
+        }
+
+        .cart-shot-btn.extra-btn span {
+            color: var(--secondary);
+        }
+
+        .cart-shot-btn.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #FFFFFF;
+        }
+
+        .cart-shot-btn.active span {
+            color: #EAE6DF;
+        }
+
+        .cart-shot-btn.active.extra-btn span {
+            color: #E3A76F;
         }
 
         .qty-controls {
@@ -433,6 +636,7 @@
             border: 1px solid #D3C7B8;
             border-radius: 6px;
             padding: 2px 4px;
+            flex-shrink: 0;
         }
 
         .qty-btn {
@@ -518,28 +722,90 @@
             background: var(--secondary);
         }
 
-        /* Modal Struk Hasil / Receipt Popup */
+        /* Modal Struk Hasil / Receipt Popup — Fix Scroll untuk Pesanan Banyak */
         .receipt-modal-card {
             background: #FFFFFF;
-            width: 90%;
+            width: 100%;
             max-width: 420px;
+            max-height: 90vh;
+            display: flex;
+            flex-direction: column;
             border-radius: 20px;
-            padding: 30px;
+            padding: 25px;
             box-shadow: 0 25px 50px rgba(0,0,0,0.25);
             text-align: center;
+        }
+
+        .receipt-modal-header {
+            flex-shrink: 0;
         }
 
         .final-receipt {
             background: #FFFDF9;
             border: 1px dashed #C4B5A5;
-            padding: 20px;
+            padding: 18px;
             border-radius: 12px;
             text-align: left;
             font-family: 'JetBrains Mono', monospace;
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             color: #2C2825;
-            margin: 20px 0;
+            margin: 16px 0;
             box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            flex: 1;
+            min-height: 0;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .receipt-item-line {
+            margin-bottom: 6px;
+        }
+
+        .receipt-item-price {
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 0.74rem;
+            color: #4A423C;
+        }
+
+        .receipt-item-price .subtotal-val {
+            white-space: nowrap;
+            font-weight: 600;
+            color: #2C2825;
+        }
+
+        .receipt-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .download-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: background 0.2s, opacity 0.2s;
+        }
+
+        .download-btn:hover {
+            background: #3A3431;
+        }
+
+        .download-btn:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
         }
 
         .print-btn {
@@ -552,7 +818,7 @@
             cursor: pointer;
             width: 100%;
             font-size: 0.9rem;
-            transition: background 0.2s;
+            transition: opacity 0.2s;
         }
 
         .print-btn:hover {
@@ -578,8 +844,43 @@
         <p>Racikan minuman berkualitas tinggi untuk menemani hari-hari terbaikmu.</p>
     </header>
 
+    <!-- Tab Kategori Menu -->
+    <div class="category-tabs">
+        <button type="button" class="cat-btn active" data-category="all" onclick="filterCategory('all')">
+            <i class="fa-solid fa-border-all"></i> Semua Menu
+        </button>
+        <button type="button" class="cat-btn" data-category="coffee" onclick="filterCategory('coffee')">
+            <i class="fa-solid fa-mug-hot"></i> Menu Coffee
+        </button>
+        <button type="button" class="cat-btn" data-category="noncoffee" onclick="filterCategory('noncoffee')">
+            <i class="fa-solid fa-leaf"></i> Menu Non Coffee
+        </button>
+        <button type="button" class="cat-btn" data-category="paket" onclick="filterCategory('paket')">
+            <i class="fa-solid fa-box-open"></i> Menu Paket
+            <span class="soon-dot">Soon</span>
+        </button>
+    </div>
+
     <div class="menu-container" id="menuContainer">
         <!-- Render otomatis via JavaScript -->
+    </div>
+
+    <!-- Tampilan Coming Soon untuk Menu Paket -->
+    <div class="coming-soon-wrapper" id="comingSoonWrapper">
+        <div class="coming-soon-card">
+            <div class="coming-soon-icon">
+                <i class="fa-solid fa-box-open"></i>
+            </div>
+            <span class="coming-soon-badge">Menu Paket</span>
+            <h2>Coming Soon</h2>
+            <p>
+                Paket hemat dan bundling spesial dari Jon & Sis sedang kami siapkan.
+                Nantikan penawaran menariknya segera!
+            </p>
+            <a href="https://instagram.com/jonnsis.id" target="_blank" rel="noopener noreferrer" class="coming-soon-btn">
+                <i class="fa-brands fa-instagram"></i> Pantau @jonnsis.id
+            </a>
+        </div>
     </div>
 
     <!-- Floating Cart Bar -->
@@ -648,17 +949,24 @@
     <!-- Modal Struk Hasil Akhir (Receipt Popup) -->
     <div class="modal-overlay" id="receiptResultModal">
         <div class="receipt-modal-card">
-            <div style="font-size: 2.5rem; color: var(--secondary); margin-bottom: 10px;">
-                <i class="fa-solid fa-circle-check"></i>
+            <div class="receipt-modal-header">
+                <div style="font-size: 2.5rem; color: var(--secondary); margin-bottom: 8px;">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+                <h2 style="font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; color: var(--primary); margin-bottom: 4px;">Pesanan Berhasil!</h2>
+                <p style="font-size: 0.85rem; color: var(--text-muted);">Struk resmi pesanan Anda telah dicetak:</p>
             </div>
-            <h2 style="font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; color: var(--primary); margin-bottom: 5px;">Pesanan Berhasil!</h2>
-            <p style="font-size: 0.85rem; color: var(--text-muted);">Struk resmi pesanan Anda telah dicetak:</p>
 
             <div class="final-receipt" id="finalReceiptContent">
                 <!-- Struk detail akhir -->
             </div>
 
-            <button class="print-btn" onclick="tutupReceiptResultModal()">Selesai & Tutup</button>
+            <div class="receipt-actions">
+                <button type="button" class="download-btn" id="downloadReceiptBtn" onclick="downloadStrukPNG()">
+                    <i class="fa-solid fa-download"></i> Simpan Struk (PNG)
+                </button>
+                <button type="button" class="print-btn" onclick="tutupReceiptResultModal()">Selesai & Tutup</button>
+            </div>
         </div>
     </div>
 
@@ -684,63 +992,107 @@
             "1L":    "500ml.jpeg"  // Gambar kedua (label hitam)
         };
 
+        // Harga default untuk semua menu (kecuali Amric)
+        const defaultPrices = {
+            "250ml": { label: "250 ml", val: 15000, text: "Rp 15.000", shortText: "15rb" },
+            "500ml": { label: "500 ml", val: 28000, text: "Rp 28.000", shortText: "28rb" },
+            "1L":    { label: "1 Liter", val: 55000, text: "Rp 55.000", shortText: "55rb" }
+        };
+
+        // Biaya tambahan Extra 1 Shot berdasarkan ukuran botol
+        const extraShotCharges = {
+            "250ml": { val: 4000, text: "+4rb" },
+            "500ml": { val: 6000, text: "+6rb" },
+            "1L":    { val: 8000, text: "+8rb" }
+        };
+
         const menus = [
             {
                 name: "Koguren",
                 tag: "Kopi Susu Gula Aren",
+                category: "coffee",
+                isCoffee: true,
                 desc: "Perpaduan espresso klasik, fresh milk, dan manisnya gula aren murni.",
                 images: { "250ml": "250ml_koguren.jpeg", "500ml": "500ml_koguren.jpeg", "1L": "1liter_koguren.jpeg" }
             },
             {
                 name: "Kopsus",
                 tag: "Kopi Susu",
+                category: "coffee",
+                isCoffee: true,
                 desc: "Menu otentik dengan takaran kopi dan susu seimbang yang pas di lidah.",
                 images: { "250ml": "250ml_kopsus_kotte.jpeg", "500ml": "500ml_kopsus_kotte.jpeg", "1L": "1liter_kopsus_kotte.jpeg" }
             },
             {
                 name: "Amric",
                 tag: "Americano",
+                category: "coffee",
+                isCoffee: true,
                 desc: "Americano khas Jon & Sis dengan kesegaran maksimal untuk harimu.",
-                images: { "250ml": "250ml_amric.jpeg", "500ml": "500ml_amric.jpeg", "1L": "1liter_amric.jpeg" }
+                images: { "250ml": "250ml_amric.jpeg", "500ml": "500ml_amric.jpeg", "1L": "1liter_amric.jpeg" },
+                customPrices: {
+                    "250ml": { label: "250 ml", val: 13000, text: "Rp 13.000", shortText: "13rb" },
+                    "500ml": { label: "500 ml", val: 25000, text: "Rp 25.000", shortText: "25rb" },
+                    "1L":    { label: "1 Liter", val: 48000, text: "Rp 48.000", shortText: "48rb" }
+                }
             },
             {
                 name: "Kotte",
                 tag: "Kopi Latte",
+                category: "coffee",
+                isCoffee: true,
                 desc: "Karakter rasa creamy yang unik, lembut, dan pas untuk bersantai.",
                 images: { "250ml": "250ml_kopsus_kotte.jpeg", "500ml": "500ml_kopsus_kotte.jpeg", "1L": "1liter_kopsus_kotte.jpeg" }
             },
             {
                 name: "Catte",
                 tag: "Matcha Latte",
+                category: "noncoffee",
+                isCoffee: false,
                 desc: "Green tea matcha premium pilihan berpadu lembut dengan susu segar.",
                 images: { "250ml": "250ml_catte.jpeg", "500ml": "500ml_catte.jpeg", "1L": "1liter_catte.jpeg" }
             },
             {
                 name: "Suguren",
                 tag: "Susu Gula Aren",
+                category: "noncoffee",
+                isCoffee: false,
                 desc: "Racikan signature spesial rahasia andalan dari Jon & Sis.",
                 images: { "250ml": "250ml_suguren.jpeg", "500ml": "500ml_suguren.jpeg", "1L": "1liter_suguren.jpeg" }
             }
         ];
 
-        // Pakai foto khusus menu jika ada, kalau tidak pakai foto bawaan (bottleImages)
+        function getMenuPrices(menuIndex) {
+            return menus[menuIndex].customPrices || defaultPrices;
+        }
+
         function getPhoto(menuIndex, sizeKey) {
             const custom = menus[menuIndex].images;
             return (custom && custom[sizeKey]) ? custom[sizeKey] : bottleImages[sizeKey];
         }
 
-        const prices = {
-            "250ml": { label: "250 ml", val: 15000, text: "Rp 15.000", short: "250ml" },
-            "500ml": { label: "500 ml", val: 28000, text: "Rp 28.000", short: "500ml" },
-            "1L":    { label: "1 Liter", val: 46000, text: "Rp 46.000", short: "1L" }
-        };
+        function getShotLabel(shotKey) {
+            if (shotKey === "soft") return "Soft";
+            if (shotKey === "normal") return "Normal";
+            if (shotKey === "extra") return "Extra 1 Shot";
+            return "";
+        }
+
+        function getShotCharge(sizeKey, shotKey) {
+            if (shotKey === "extra" && extraShotCharges[sizeKey]) {
+                return extraShotCharges[sizeKey].val;
+            }
+            return 0;
+        }
 
         let cart = [];
         const container = document.getElementById("menuContainer");
 
         menus.forEach((item, index) => {
+            const menuPrices = getMenuPrices(index);
             const card = document.createElement("div");
             card.className = "menu-card";
+            card.dataset.category = item.category;
             card.innerHTML = `
                 <div>
                     <!-- Tampilan Foto Produk Sesuai Menu & Ukuran -->
@@ -767,22 +1119,22 @@
                         <div class="size-grid" id="sizes-${index}">
                             <div class="size-btn active" onclick="selectSize(${index}, '250ml')">
                                 <span class="sz-name">250 ml</span>
-                                <span class="sz-price">15rb</span>
+                                <span class="sz-price">${menuPrices['250ml'].shortText}</span>
                             </div>
                             <div class="size-btn" onclick="selectSize(${index}, '500ml')">
                                 <span class="sz-name">500 ml</span>
-                                <span class="sz-price">28rb</span>
+                                <span class="sz-price">${menuPrices['500ml'].shortText}</span>
                             </div>
                             <div class="size-btn" onclick="selectSize(${index}, '1L')">
                                 <span class="sz-name">1 Liter</span>
-                                <span class="sz-price">46rb</span>
+                                <span class="sz-price">${menuPrices['1L'].shortText}</span>
                             </div>
                         </div>
                     </div>
                 </div>
 
                 <div class="card-footer">
-                    <span class="display-price" id="price-display-${index}">Rp 15.000</span>
+                    <span class="display-price" id="price-display-${index}">${menuPrices['250ml'].text}</span>
                     <button class="add-btn" onclick="tambahKeKeranjang('${item.name}', ${index})">
                         <i class="fa-solid fa-plus"></i> Tambah
                     </button>
@@ -791,6 +1143,34 @@
             container.appendChild(card);
             card.dataset.selectedSize = "250ml";
         });
+
+        // Filter Kategori Menu
+        function filterCategory(category) {
+            const tabButtons = document.querySelectorAll('.cat-btn');
+            tabButtons.forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.category === category);
+            });
+
+            const cards = document.querySelectorAll('.menu-card');
+            const comingSoonWrapper = document.getElementById('comingSoonWrapper');
+
+            if (category === 'paket') {
+                container.style.display = 'none';
+                comingSoonWrapper.classList.add('show');
+                return;
+            }
+
+            comingSoonWrapper.classList.remove('show');
+            container.style.display = 'grid';
+
+            cards.forEach(card => {
+                if (category === 'all' || card.dataset.category === category) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
 
         function selectSize(cardIndex, sizeKey) {
             const card = document.querySelectorAll('.menu-card')[cardIndex];
@@ -804,35 +1184,79 @@
             if (sizeKey === '1L') sizeButtons[2].classList.add('active');
 
             // Ubah harga
+            const menuPrices = getMenuPrices(cardIndex);
             const priceDisplay = document.getElementById(`price-display-${cardIndex}`);
-            priceDisplay.textContent = prices[sizeKey].text;
+            priceDisplay.textContent = menuPrices[sizeKey].text;
 
             // Ubah foto produk & badge ukuran
             const productImg = document.getElementById(`product-img-${cardIndex}`);
             productImg.src = getPhoto(cardIndex, sizeKey);
-            productImg.alt = `${menus[cardIndex].name} - ${prices[sizeKey].label}`;
+            productImg.alt = `${menus[cardIndex].name} - ${menuPrices[sizeKey].label}`;
 
-            document.getElementById(`bottle-pill-${cardIndex}`).textContent = prices[sizeKey].label;
+            document.getElementById(`bottle-pill-${cardIndex}`).textContent = menuPrices[sizeKey].label;
         }
 
         function tambahKeKeranjang(namaMenu, index) {
             const card = document.querySelectorAll('.menu-card')[index];
             const sizeKey = card.dataset.selectedSize;
-            const sizeInfo = prices[sizeKey];
+            const menuPrices = getMenuPrices(index);
+            const sizeInfo = menuPrices[sizeKey];
+            const isCoffee = menus[index].isCoffee;
+            const defaultShotKey = isCoffee ? "normal" : "";
+            const defaultShotLabel = isCoffee ? getShotLabel("normal") : "";
 
-            const existingItem = cart.find(item => item.name === namaMenu && item.size === sizeInfo.label);
+            const existingItem = cart.find(item =>
+                item.name === namaMenu &&
+                item.size === sizeInfo.label &&
+                item.shotKey === defaultShotKey
+            );
+
             if (existingItem) {
                 existingItem.qty += 1;
             } else {
                 cart.push({
                     name: namaMenu,
                     size: sizeInfo.label,
+                    sizeKey: sizeKey,
+                    isCoffee: isCoffee,
+                    basePrice: sizeInfo.val,
+                    shotKey: defaultShotKey,
+                    shot: defaultShotLabel,
                     price: sizeInfo.val,
                     qty: 1
                 });
             }
 
             updateCartUI();
+        }
+
+        function ubahShotKeranjang(cartIndex, shotKey) {
+            const item = cart[cartIndex];
+            if (!item || !item.isCoffee) return;
+
+            const newCharge = getShotCharge(item.sizeKey, shotKey);
+            const newShotLabel = getShotLabel(shotKey);
+            const newUnitPrice = item.basePrice + newCharge;
+
+            // Cek jika sudah ada item dengan nama, ukuran, dan shot yang sama di baris lain
+            const duplicateIdx = cart.findIndex((other, idx) =>
+                idx !== cartIndex &&
+                other.name === item.name &&
+                other.sizeKey === item.sizeKey &&
+                other.shotKey === shotKey
+            );
+
+            if (duplicateIdx !== -1) {
+                cart[duplicateIdx].qty += item.qty;
+                cart.splice(cartIndex, 1);
+            } else {
+                item.shotKey = shotKey;
+                item.shot = newShotLabel;
+                item.price = newUnitPrice;
+            }
+
+            updateCartUI();
+            renderCheckoutItems();
         }
 
         function updateCartUI() {
@@ -860,19 +1284,43 @@
             cart.forEach((item, idx) => {
                 let subtotal = item.price * item.qty;
                 totalPrice += subtotal;
+
+                let shotSelectorHTML = "";
+                if (item.isCoffee) {
+                    const extraText = extraShotCharges[item.sizeKey] ? extraShotCharges[item.sizeKey].text : "+4rb";
+                    shotSelectorHTML = `
+                        <div class="cart-shot-options">
+                            <button type="button" class="cart-shot-btn ${item.shotKey === 'soft' ? 'active' : ''}" onclick="ubahShotKeranjang(${idx}, 'soft')">
+                                Soft
+                                <span>Gratis</span>
+                            </button>
+                            <button type="button" class="cart-shot-btn ${item.shotKey === 'normal' ? 'active' : ''}" onclick="ubahShotKeranjang(${idx}, 'normal')">
+                                Normal
+                                <span>Standar</span>
+                            </button>
+                            <button type="button" class="cart-shot-btn extra-btn ${item.shotKey === 'extra' ? 'active' : ''}" onclick="ubahShotKeranjang(${idx}, 'extra')">
+                                Extra 1 Shot
+                                <span>${extraText}</span>
+                            </button>
+                        </div>
+                    `;
+                }
+
+                const shotLabelText = item.shot ? ` - ${item.shot}` : "";
                 receiptContainer.innerHTML += `
                     <div class="cart-item-block">
                         <div class="cart-item-top">
-                            <span>${item.name} (${item.size})</span>
+                            <span>${item.name} (${item.size})${shotLabelText}</span>
                             <div class="qty-controls">
                                 <button type="button" class="qty-btn" onclick="ubahQty(${idx}, -1)" title="Kurangi">-</button>
                                 <span class="qty-value">${item.qty}</span>
                                 <button type="button" class="qty-btn" onclick="ubahQty(${idx}, 1)" title="Tambah">+</button>
                             </div>
                         </div>
+                        ${shotSelectorHTML}
                         <div class="receipt-row" style="margin-bottom: 0;">
                             <span>${item.qty}x @Rp ${item.price.toLocaleString('id-ID')}</span>
-                            <span>Rp ${subtotal.toLocaleString('id-ID')}</span>
+                            <span style="white-space: nowrap;">Rp ${subtotal.toLocaleString('id-ID')}</span>
                         </div>
                     </div>
                 `;
@@ -1026,7 +1474,8 @@
             cart.forEach((item, idx) => {
                 let subtotal = item.price * item.qty;
                 totalPrice += subtotal;
-                waText += `*${idx + 1}. ${item.name} (${item.size}) ${item.qty}*  - Rp ${item.price.toLocaleString('id-ID')} = Rp ${subtotal.toLocaleString('id-ID')}\n`;
+                let shotText = item.shot ? ` [${item.shot}]` : "";
+                waText += `*${idx + 1}. ${item.name} (${item.size})${shotText} ${item.qty}*  - Rp ${item.price.toLocaleString('id-ID')} = Rp ${subtotal.toLocaleString('id-ID')}\n`;
             });
 
             waText += `\n-------------------\n`;
@@ -1056,12 +1505,13 @@
 
             cart.forEach((item, idx) => {
                 let subtotal = item.price * item.qty;
+                let shotText = item.shot ? ` - ${item.shot}` : "";
                 finalReceiptHTML += `
-                    <div style="margin-bottom:4px;">
-                        <div>${idx + 1}. ${item.name} (${item.size})</div>
-                        <div style="display:flex; justify-content:space-between;">
-                            <span>   (${item.qty} x Rp ${item.price.toLocaleString('id-ID')}</span>
-                            <span style="float:right;">)  = Rp ${subtotal.toLocaleString('id-ID')}</span>
+                    <div class="receipt-item-line">
+                        <div>${idx + 1}. ${item.name} (${item.size})${shotText}</div>
+                        <div class="receipt-item-price">
+                            <span>&nbsp;&nbsp;(${item.qty} x Rp ${item.price.toLocaleString('id-ID')})</span>
+                            <span class="subtotal-val">= Rp ${subtotal.toLocaleString('id-ID')}</span>
                         </div>
                     </div>
                 `;
@@ -1069,20 +1519,25 @@
 
             finalReceiptHTML += `
                 <div style="border-top:1px dashed #C4B5A5; margin:8px 0;"></div>
-                <div style="display:flex; justify-content:space-between; font-weight:bold;">
+                <div style="display:flex; justify-content:space-between; font-weight:bold; gap:8px;">
                     <span>TOTAL</span>
-                    <span>Rp ${totalPrice.toLocaleString('id-ID')}</span>
+                    <span style="white-space:nowrap;">Rp ${totalPrice.toLocaleString('id-ID')}</span>
                 </div>
                 <div style="border-top:1px dashed #C4B5A5; margin:8px 0;"></div>
-                <div style="font-size:0.75rem; line-height:1.4;">
+                <div style="font-size:0.75rem; line-height:1.5;">
                     <div><b>Referensi:</b> ${refVal.toUpperCase()}</div>
                     ${refVal === "teman ahbil" ? `<div><b>Nama:</b> ${ahbilName}</div>` : ""}
                     <div><b>Tanggal:</b> ${dateVal}</div>
                     <div><b>Waktu:</b> ${timeVal}</div>
                 </div>
+                <div style="text-align:center; font-size:0.7rem; color:#7A726D; margin-top:12px; padding-top:8px; border-top:1px dashed #C4B5A5;">
+                    IG: @jonnsis.id • WA: 085212132433
+                </div>
             `;
 
-            document.getElementById("finalReceiptContent").innerHTML = finalReceiptHTML;
+            const finalReceiptEl = document.getElementById("finalReceiptContent");
+            finalReceiptEl.innerHTML = finalReceiptHTML;
+            finalReceiptEl.scrollTop = 0;
 
             tutupModalCheckout();
             document.getElementById("receiptResultModal").classList.add("show");
@@ -1093,6 +1548,57 @@
             setTimeout(() => {
                 window.open(waURL, '_blank');
             }, 1000);
+        }
+
+        async function downloadStrukPNG() {
+            const receiptEl = document.getElementById("finalReceiptContent");
+            const btn = document.getElementById("downloadReceiptBtn");
+
+            if (typeof html2canvas === "undefined") {
+                alert("Fitur simpan gambar sedang tidak tersedia. Pastikan perangkat terhubung ke internet.");
+                return;
+            }
+
+            const originalBtnHTML = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Menyimpan...`;
+
+            // Buat salinan struk tanpa batas tinggi/scroll agar seluruh item ikut terpotret
+            const clone = receiptEl.cloneNode(true);
+            clone.style.position = "fixed";
+            clone.style.left = "-9999px";
+            clone.style.top = "0";
+            clone.style.width = `${receiptEl.offsetWidth}px`;
+            clone.style.maxHeight = "none";
+            clone.style.height = "auto";
+            clone.style.overflow = "visible";
+            clone.style.margin = "0";
+            clone.style.boxShadow = "none";
+            document.body.appendChild(clone);
+
+            try {
+                const canvas = await html2canvas(clone, {
+                    scale: 2,
+                    backgroundColor: "#FFFDF9",
+                    useCORS: true
+                });
+
+                const now = new Date();
+                const stamp = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}-${String(now.getHours()).padStart(2, '0')}${String(now.getMinutes()).padStart(2, '0')}`;
+
+                const link = document.createElement("a");
+                link.download = `struk-jon-sis-${stamp}.png`;
+                link.href = canvas.toDataURL("image/png");
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+            } catch (err) {
+                alert("Gagal menyimpan struk sebagai PNG. Silakan coba lagi.");
+            } finally {
+                document.body.removeChild(clone);
+                btn.disabled = false;
+                btn.innerHTML = originalBtnHTML;
+            }
         }
 
         function tutupReceiptResultModal() {
