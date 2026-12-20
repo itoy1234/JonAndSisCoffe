@@ -676,7 +676,8 @@
     </footer>
 
     <script>
-        // Foto produk berdasarkan ukuran botol (pastikan file berada di folder yang sama dengan index.html)
+        // Foto bawaan berdasarkan ukuran botol (dipakai Kopsus & Kotte, atau menu tanpa foto khusus)
+        // Pastikan semua file foto berada di folder yang sama dengan index.html
         const bottleImages = {
             "250ml": "250ml.jpeg", // Gambar pertama (label hijau)
             "500ml": "500ml.jpeg", // Gambar kedua (label hitam)
@@ -684,37 +685,49 @@
         };
 
         const menus = [
-            { 
-                name: "Koguren", 
-                tag: "Kopi Susu Gula Aren", 
-                desc: "Perpaduan espresso klasik, fresh milk, dan manisnya gula aren murni."
+            {
+                name: "Koguren",
+                tag: "Kopi Susu Gula Aren",
+                desc: "Perpaduan espresso klasik, fresh milk, dan manisnya gula aren murni.",
+                images: { "250ml": "250ml_koguren.jpeg", "500ml": "500ml_koguren.jpeg", "1L": "1liter_koguren.jpeg" }
             },
-            { 
-                name: "Kopsus", 
-                tag: "Kopi Susu", 
-                desc: "Menu otentik dengan takaran kopi dan susu seimbang yang pas di lidah."
+            {
+                name: "Kopsus",
+                tag: "Kopi Susu",
+                desc: "Menu otentik dengan takaran kopi dan susu seimbang yang pas di lidah.",
+                images: { "250ml": "250ml_kopsus_kotte.jpeg", "500ml": "500ml_kopsus_kotte.jpeg", "1L": "1liter_kopsus_kotte.jpeg" }
             },
-            { 
-                name: "Amric", 
-                tag: "Americano", 
-                desc: "Americano khas Jon & Sis dengan kesegaran maksimal untuk harimu."
+            {
+                name: "Amric",
+                tag: "Americano",
+                desc: "Americano khas Jon & Sis dengan kesegaran maksimal untuk harimu.",
+                images: { "250ml": "250ml_amric.jpeg", "500ml": "500ml_amric.jpeg", "1L": "1liter_amric.jpeg" }
             },
-            { 
-                name: "Kotte", 
-                tag: "Kopi Latte", 
-                desc: "Karakter rasa creamy yang unik, lembut, dan pas untuk bersantai."
+            {
+                name: "Kotte",
+                tag: "Kopi Latte",
+                desc: "Karakter rasa creamy yang unik, lembut, dan pas untuk bersantai.",
+                images: { "250ml": "250ml_kopsus_kotte.jpeg", "500ml": "500ml_kopsus_kotte.jpeg", "1L": "1liter_kopsus_kotte.jpeg" }
             },
-            { 
-                name: "Catte", 
-                tag: "Matcha Latte", 
-                desc: "Green tea matcha premium pilihan berpadu lembut dengan susu segar."
+            {
+                name: "Catte",
+                tag: "Matcha Latte",
+                desc: "Green tea matcha premium pilihan berpadu lembut dengan susu segar.",
+                images: { "250ml": "250ml_catte.jpeg", "500ml": "500ml_catte.jpeg", "1L": "1liter_catte.jpeg" }
             },
-            { 
-                name: "Suguren", 
-                tag: "Susu Gula Aren", 
-                desc: "Racikan signature spesial rahasia andalan dari Jon & Sis."
+            {
+                name: "Suguren",
+                tag: "Susu Gula Aren",
+                desc: "Racikan signature spesial rahasia andalan dari Jon & Sis.",
+                images: { "250ml": "250ml_suguren.jpeg", "500ml": "500ml_suguren.jpeg", "1L": "1liter_suguren.jpeg" }
             }
         ];
+
+        // Pakai foto khusus menu jika ada, kalau tidak pakai foto bawaan (bottleImages)
+        function getPhoto(menuIndex, sizeKey) {
+            const custom = menus[menuIndex].images;
+            return (custom && custom[sizeKey]) ? custom[sizeKey] : bottleImages[sizeKey];
+        }
 
         const prices = {
             "250ml": { label: "250 ml", val: 15000, text: "Rp 15.000", short: "250ml" },
@@ -730,13 +743,13 @@
             card.className = "menu-card";
             card.innerHTML = `
                 <div>
-                    <!-- Tampilan Foto Produk Sesuai Ukuran -->
+                    <!-- Tampilan Foto Produk Sesuai Menu & Ukuran -->
                     <div class="card-img-container">
                         <span class="bottle-size-pill" id="bottle-pill-${index}">250 ml</span>
                         <img
                             id="product-img-${index}"
                             class="product-photo"
-                            src="${bottleImages['250ml']}"
+                            src="${getPhoto(index, '250ml')}"
                             alt="${item.name} - 250 ml"
                         >
                     </div>
@@ -796,7 +809,7 @@
 
             // Ubah foto produk & badge ukuran
             const productImg = document.getElementById(`product-img-${cardIndex}`);
-            productImg.src = bottleImages[sizeKey];
+            productImg.src = getPhoto(cardIndex, sizeKey);
             productImg.alt = `${menus[cardIndex].name} - ${prices[sizeKey].label}`;
 
             document.getElementById(`bottle-pill-${cardIndex}`).textContent = prices[sizeKey].label;
@@ -1019,7 +1032,6 @@
             waText += `\n-------------------\n`;
             waText += `TOTAL : *Rp ${totalPrice.toLocaleString('id-ID')}*\n`;
             waText += `-------------------\n`;
-
             waText += `Tanggal   : ${dateVal}\n`;
             waText += `Waktu      : ${timeVal}\n`;
             waText += `Referensi : ${refVal.toUpperCase()}\n`;
